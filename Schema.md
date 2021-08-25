@@ -27,7 +27,7 @@
 | `created_at`  | datetime  | not null                       |
 | `updated_at`  | datetime  | not null                       |
   - index on `user_id`
-  - `user_id` references users
+  - `user_id` references `users`
 
 ### Boards
 | column name | data type | details                        |
@@ -38,5 +38,17 @@
 | `user_id`     | integer   | not null, indexed, foreign key |
 | `created_at`  | datetime  | not null                       |
 | `updated_at`  | datetime  | not null                       |
+  - index on `user_id`
+  - `user_id` references `users`
 
+### Joins Pins and Boards
+| column name | data type | details               |
+|-------------|-----------|-----------------------|
+| `id`          | integer   | not null, primary key |
+| `pin_id`      | integer   | not null, indexed     |
+| `board_id`    | integer   | not null, indexed, unique    |
+| `created_at`  | datetime  | not null              |
+| `updated_at`  | datetime  | not null              |
+  - index on `pin_id`
+  - index on `board_id, unique: true`
 
