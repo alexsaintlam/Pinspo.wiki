@@ -52,3 +52,12 @@
   - index on `pin_id`
   - index on `board_id, unique: true`
 
+### Follows
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| `id`          | integer   | not null, primary key          |
+| `follower_id` | integer   | not null, indexed, foreign key |
+| `followed_id` | integer   | not null, indexed, foreign key |
+| `created_at`  | timestamp | not null                       |
+| `updated_at`  | timestamp | not null                       |
+
