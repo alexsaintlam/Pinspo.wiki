@@ -50,7 +50,7 @@
 | `created_at`  | datetime  | not null              |
 | `updated_at`  | datetime  | not null              |
   - index on `pin_id`
-  - index on `board_id, unique: true`
+  - index on `[:board_id, :pin_id], unique: true`
 
 ### Follows
 | column name | data type | details                        |
