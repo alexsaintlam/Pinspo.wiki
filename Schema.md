@@ -60,4 +60,8 @@
 | `followed_id` | integer   | not null, indexed, foreign key |
 | `created_at`  | timestamp | not null                       |
 | `updated_at`  | timestamp | not null                       |
+  - index on `follower_id`
+  - index on `followed_id`
+  - `follower_id` references `users`
+  - `followed_id` references `users`
 
