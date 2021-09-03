@@ -5,9 +5,7 @@
 | `id`              | integer   | not null, primary key     |
 | `username`        | string    | not null, indexed, unique |
 | `email`           | string    | not null, indexed, unique |
-| `first_name`      | string    | not null                  |
-| `last_name`       | string    | not null                  |
-| `about`           | string    |                           |
+| `age`           | integer    |                           |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
 | `created_at`      | datetime  | not null                  |
@@ -35,13 +33,14 @@
 | `id`          | integer   | not null, primary key          |
 | `name`        | string    | not null                       |
 | `description` | string    |                                |
+| `public`      | boolean   | not null                       |
 | `user_id`     | integer   | not null, indexed, foreign key |
 | `created_at`  | datetime  | not null                       |
 | `updated_at`  | datetime  | not null                       |
   - index on `user_id`
   - `user_id` references `users`
 
-### Joins Pins and Boards
+### Pins_Boards
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | `id`          | integer   | not null, primary key |
@@ -51,6 +50,17 @@
 | `updated_at`  | datetime  | not null              |
   - index on `pin_id`
   - index on `[:board_id, :pin_id], unique: true`
+
+### Saves
+| column name | data type | details               |
+|-------------|-----------|-----------------------|
+| `id`          | integer   | not null, primary key |
+| `pin_id`      | integer   | not null, indexed     |
+| `user_id`    | integer   | not null, indexed, unique    |
+| `created_at`  | datetime  | not null              |
+| `updated_at`  | datetime  | not null              |
+  - index on `pin_id`
+  - index on `[:user_id, :pin_id], unique: true`
 
 ### Follows
 | column name | data type | details                        |
