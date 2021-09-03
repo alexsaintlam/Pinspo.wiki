@@ -7,6 +7,7 @@
                 username: "dogsareawesome",
                 email: "dogsareawesome@gmail.com",
                 name: "Richard Leung",
+                age:  "18"
                 about: "I love all dogs",
             },
             2: {
@@ -14,6 +15,7 @@
                 username: "climballday",
                 email: "climballday@gmail.com",
                 name: "Anthony Huang",
+                age: "45"
                 about: "my fingers hurt",
             },
         },
